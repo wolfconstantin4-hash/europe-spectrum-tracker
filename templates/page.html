@@ -72,7 +72,8 @@ tr.open td{background:light-dark(#f3fff7,#0b1d13)}
 .gaps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .gaps ul{margin:0;padding-left:1.2em}
 .gaps li{margin-bottom:6px}
-footer{font-size:13px;color:var(--mute)}
+footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+.foot p{max-width:90ch;margin:0 0 10px}
 @media(max-width:820px){.hero,.gaps{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.figs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 </style>
@@ -153,7 +154,11 @@ __SIGNUP__
   </div>
  </div>
 </section>
-<footer class="band"><div class="wrap">Last updated __UPDATED_LONG__. Figures as published by each regulator; check the linked source before relying on any row. Data free to reuse with credit (CC BY 4.0).</div></footer>
+<footer class="band"><div class="wrap foot">
+ <p><b>Disclaimer.</b> This tracker is compiled from public announcements by national regulators and ministries. It is provided for general information only, as is, with no warranty that it is accurate, complete or up to date. It is not investment, legal or financial advice. Always check the linked original source before relying on any figure. Underlying figures remain the work of the cited authorities; this site is not affiliated with or endorsed by any regulator or operator.</p>
+ <p>Last updated __UPDATED_LONG__. Data free to reuse with credit to "European Spectrum Tracker" (CC BY 4.0).</p>
+ <p>© __YEAR__ European Spectrum Tracker. All rights reserved in the site design and text.</p>
+</div></footer>
 
 <script id="data" type="application/json">__DATA__</script>
 <script id="cal-data" type="application/json">__CAL__</script>

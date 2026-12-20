@@ -23,7 +23,7 @@ if SIGNUP_EMBED_URL:
               '<p>A short email when an auction is announced, results come out or a licence renewal is decided. Free, about once a month.</p></div>'
               f'<iframe src="{H.escape(SIGNUP_EMBED_URL)}" title="Subscribe to spectrum alerts" loading="lazy"></iframe></div></section>')
 html = html.replace("__SIGNUP__", signup)
-html = html.replace("__DATA__", j(rows)).replace("__CAL__", j(sorted(CAL, key=lambda c: c["sort"]))).replace("__UPDATED_LONG__", f"{d.day} {d:%B %Y}")
+html = html.replace("__DATA__", j(rows)).replace("__CAL__", j(sorted(CAL, key=lambda c: c["sort"]))).replace("__UPDATED_LONG__", f"{d.day} {d:%B %Y}").replace("__YEAR__", str(d.year))
 open(os.path.join(docs, "index.html"), "w", encoding="utf-8").write(html)
 open(os.path.join(docs, ".nojekyll"), "w").close()
 print(f"Built {len(rows)} licences, {len(CAL)} calendar entries, updated {UPDATED}")
