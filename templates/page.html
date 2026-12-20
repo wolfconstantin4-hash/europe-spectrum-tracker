@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>European spectrum tracker</title>
+<meta name="description" content="Free table of mobile spectrum auctions in the UK, Germany, France, Italy and Spain: bands, MHz, prices, price per MHz per pop, licence expiry and upcoming awards, each row sourced from the regulator.">
+<meta property="og:title" content="European spectrum tracker">
+<meta property="og:description" content="Mobile spectrum prices, holdings and licence expiry across Europe, from regulators' own results.">
+<meta name="claude:search" content="A free table of mobile spectrum won at auction in the UK, Germany, France, Italy and Spain since 2010. Filter by country, band, operator and licence expiry to see MHz held, price paid, price per MHz per pop and the regulator source for each row. A calendar lists upcoming auctions and licence renewals across Europe. Like a spectrum auction database, built as a clean black-and-white table with a mint highlight.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--ink:light-dark(#000,#f2f2f2);--mute:light-dark(#555,#aaa);--line:light-dark(#ddd,#2a2a2a);--mint:#b8f5d0;--mintInk:light-dark(#000,#b8f5d0);--field:light-dark(#b8f5d0,#0f2a1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,52px);font-weight:700}
+h2{font-size:clamp(22px,3vw,30px);font-weight:700;margin-bottom:12px}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:0;border-bottom:1px solid var(--line)}
+.lead{background:var(--field);color:light-dark(#000,#e8fff1);padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.lead p{max-width:52ch;margin:16px 0 0}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.big{font-size:clamp(28px,4vw,42px);font-weight:700}
+.figs small{display:block;font-size:13px}
+.chart{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.chart h3{font:600 15px Inter,sans-serif;margin:0 0 4px}
+.chart .sub{font-size:13px;color:var(--mute);margin:0 0 14px}
+.bars{display:grid;gap:8px;margin-bottom:28px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.5em;align-items:center;gap:10px;font-size:14px}
+.bar i{display:block;height:22px;background:var(--ink)}
+.bar.top i{background:var(--mintInk);outline:1px solid var(--ink)}
+.bar b{font-weight:600;text-align:right}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:16px}
+.ctl label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+select,input,button{font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0}
+button{cursor:pointer;background:var(--ink);color:var(--bg);font-weight:600}
+a.dl{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;border:1px solid var(--ink);font-weight:600;text-decoration:none}
+button.ghost{background:var(--bg);color:var(--ink)}
+:focus-visible{outline:3px solid #2bbf6e;outline-offset:2px}
+.count{font-size:14px;color:var(--mute);margin:0 0 8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-weight:600;border-bottom:2px solid var(--ink);padding:8px 10px;white-space:nowrap;cursor:pointer;user-select:none}
+td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.open td{background:light-dark(#f3fff7,#0b1d13)}
+.pk{font-size:12px;border:1px solid var(--ink);padding:0 5px;margin-left:4px;white-space:nowrap}
+.warn{color:var(--mute);font-size:12px;display:block}
+.det td{font-size:14px;color:var(--ink);background:light-dark(#f7f7f7,#111)}
+.det p{margin:4px 0}
+.cal{display:grid;gap:0;margin-bottom:36px}
+.ev{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:8px 24px;padding:16px 0;border-top:1px solid var(--line)}
+.ev:last-child{border-bottom:1px solid var(--line)}
+.ev .w{font-weight:600}
+.ev h3{font:700 19px "Space Grotesk",Inter,sans-serif;margin:0 0 4px}
+.ev p{margin:0 0 6px;max-width:70ch}
+.ev .s{font-size:13px;color:var(--mute)}
+.kind{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border:1px solid var(--ink);margin-right:8px}
+.kind.Auction{background:var(--mint);color:#000;border-color:#000}
+.exh{font:600 15px Inter,sans-serif;margin:0 0 10px}
+@media(max-width:600px){.ev{grid-template-columns:minmax(0,1fr)}}
+.alert{background:var(--field);color:light-dark(#000,#e8fff1)}
+.alert .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.alert p{margin:8px 0 0;max-width:55ch}
+.alert iframe{width:100%;height:60px;border:0;background:transparent}
+@media(max-width:820px){.alert .wrap{grid-template-columns:minmax(0,1fr)}}
+.gaps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.gaps ul{margin:0;padding-left:1.2em}
+.gaps li{margin-bottom:6px}
+footer{font-size:13px;color:var(--mute)}
+@media(max-width:820px){.hero,.gaps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.figs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<section class="hero">
+ <div class="lead">
+  <h1>Italy paid more than twice as much for 5G mid-band as its neighbours</h1>
+  <p>Mobile spectrum auctions since 2010 in the UK, Germany, France, Italy and Spain, plus the latest 5G awards in Poland, Czechia, Romania, Hungary and Bulgaria: who won which band, how many MHz, what they paid and when the licence ends. Each row links to the regulator's own results.</p>
+  <div class="figs" id="figs"></div>
+ </div>
+ <div class="chart">
+  <h3>3.4-3.8 GHz, average euros per MHz per pop</h3>
+  <p class="sub">Band-level prices only, converted at the award year's ECB rate</p>
+  <div class="bars" id="mid"></div>
+  <h3>700 MHz, average euros per MHz per pop</h3>
+  <p class="sub">Germany sold 700 MHz in a 2015 package with 900, 1800 and 1500 MHz, so it has no band price</p>
+  <div class="bars" id="low"></div>
+ </div>
+</section>
+
+<section class="band" id="calendar" style="border-bottom:1px solid var(--line)">
+ <div class="wrap">
+  <h2>Upcoming awards and renewals</h2>
+  <p class="count">Planned auctions, renewals and decisions across Europe, checked against regulators on __UPDATED_LONG__.</p>
+  <div class="cal" id="cal"></div>
+  <h3 class="exh">Licences in this tracker by expiry year</h3>
+  <div class="bars" id="exp"></div>
+ </div>
+</section>
+
+__SIGNUP__
+<section class="band">
+ <div class="wrap">
+  <h2>All licences</h2>
+  <div class="ctl">
+   <label>Country<select id="fc"></select></label>
+   <label>Band<select id="fb"></select></label>
+   <label>Operator<input id="fo" type="search" placeholder="e.g. Vodafone"></label>
+   <label>Expires by<select id="fe"></select></label>
+   <button class="ghost" id="reset" type="button">Clear filters</button>
+   <button id="copy" type="button">Copy as CSV</button>
+   <a class="dl" href="downloads/european-spectrum-tracker.xlsx">Download Excel</a>
+   <a class="dl" href="downloads/european-spectrum-tracker.csv">Download CSV</a>
+  </div>
+  <p class="count" id="count"></p>
+  <div class="scroll">
+   <table class="stack" id="list">
+    <thead><tr><th data-k="country">Country</th><th data-k="operator">Operator</th><th data-k="band">Band</th><th data-k="mhz">MHz</th><th data-k="year">Awarded</th><th data-k="expiry">Expiry</th><th data-k="price_eur">Paid (m)</th><th data-k="eur_mhz_pop">€/MHz/pop</th><th>Source</th></tr></thead>
+    <tbody id="tb"></tbody>
+   </table>
+  </div>
+  <p class="count">Click a row for frequencies, notes and how sure the expiry date is. "Pkg" means the regulator published one price for several bands, so €/MHz/pop is the package average.</p>
+ </div>
+</section>
+
+<section class="band" style="border-top:1px solid var(--line)">
+ <div class="wrap gaps">
+  <div>
+   <h2>How it's built</h2>
+   <ul>
+    <li>Regulators' and ministries' own publications: Ofcom, BNetzA, Arcep, MIMIT, Spain's digital ministry, UKE, ČTÚ, ANCOM, NMHH and CRC. A few figures come from press reports of a regulator's announcement; their notes say so. No paid databases.</li>
+    <li>MHz counts both directions of paired spectrum, so 2x10 MHz is 20 MHz.</li>
+    <li>€/MHz/pop = price in euros ÷ (MHz × population in the award year). France uses metropolitan population. Populations are national statistics figures rounded to 0.1m.</li>
+    <li>Local-currency prices are converted at the ECB's average rate for the award year. UK prices are principal-stage or final prices as noted; annual fees (UK, France's 1% of revenue, Italy, Spain) are not included.</li>
+   </ul>
+  </div>
+  <div>
+   <h2>Not in version 1</h2>
+   <ul>
+    <li>Legacy 900, 1800 and 2100 MHz licences that were renewed or awarded before 2010.</li>
+    <li>Spain's 2011 multiband and 26 GHz auctions, Italy's 2011 auction, the UK mmWave award.</li>
+    <li>Some frequency positions (UK 3.4 GHz, France 2.6 GHz and 800 MHz, Italy) and unpaired blocks in Germany 2010.</li>
+    <li>Earlier 4G auctions in Poland, Czechia, Romania, Hungary and Bulgaria; for now only their latest 5G awards are in.</li>
+    <li>Expiry dates marked "verify" come from licence terms, not from the cited page.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+<footer class="band"><div class="wrap">Last updated __UPDATED_LONG__. Figures as published by each regulator; check the linked source before relying on any row. Data free to reuse with credit (CC BY 4.0).</div></footer>
+
+<script id="data" type="application/json">__DATA__</script>
+<script id="cal-data" type="application/json">__CAL__</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fm=n=>n==null?'':(n/1e6).toLocaleString('en-GB',{maximumFractionDigits:0});
+const fp=n=>n.toFixed(n<0.01?4:3);
+const yr=e=>parseInt(String(e).slice(0,4));
+const short={"United Kingdom":"UK","Czech Republic":"Czechia"};const sn=c=>short[c]||c;
+
+// headline figures
+const awards=new Set(D.map(r=>r.country+r.year)).size;
+const pk={};D.forEach(r=>{if(r.pkg)pk[r.pkg]=r.pkg_price_eur});
+const total=D.reduce((s,r)=>s+(r.price_eur||0),0)+Object.values(pk).reduce((s,p)=>s+p,0);
+const nc=new Set(D.map(r=>r.country)).size;
+$('figs').innerHTML=[[`€${(total/1e9).toFixed(1)}bn`,'paid across these awards'],[awards,`auctions in ${nc} countries`],[D.length,'operator-band licences']].map(([a,b])=>`<div><span class="big">${a}</span><small>${b}</small></div>`).join('');
+
+// bars
+function bars(id,test){
+ const g={};D.filter(r=>r.level==='Band'&&test(r.band)).forEach(r=>{(g[r.country]??=[]).push(r.eur_mhz_pop)});
+ const a=Object.entries(g).map(([c,v])=>[c,v.reduce((s,x)=>s+x,0)/v.length]).sort((x,y)=>y[1]-x[1]);
+ const m=a[0][1];
+ $(id).innerHTML=a.map(([c,v],i)=>`<div class="bar${i?'':' top'}"><span>${esc(sn(c))}</span><i style="width:${(v/m*100).toFixed(1)}%"></i><b>€${v.toFixed(v<0.01?3:2)}</b></div>`).join('');
+}
+bars('mid',b=>/^3\.[46]/.test(b));
+bars('low',b=>b==='700 MHz');
+
+
+// calendar
+const CAL=JSON.parse(document.getElementById('cal-data').textContent);
+$('cal').innerHTML=CAL.map(c=>`<div class="ev"><div class="w">${esc(c.when)}</div><div><h3><span class="kind ${esc(c.kind)}">${esc(c.kind)}</span>${esc(c.country)}: ${esc(c.bands)}</h3><p>${esc(c.what)}</p><a class="s" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.src)}</a></div></div>`).join('');
+const ex={};D.forEach(r=>{const y=yr(r.expiry);if(y>=2026)ex[y]=(ex[y]||0)+1});
+const em=Math.max(...Object.values(ex));
+$('exp').innerHTML=Object.keys(ex).sort().map(y=>`<div class="bar"><span>${y}</span><i style="width:${(ex[y]/em*100).toFixed(1)}%"></i><b>${ex[y]}</b></div>`).join('');
+
+// filters
+const opt=(el,vals,all)=>el.innerHTML=`<option value="">${all}</option>`+vals.map(v=>`<option>${esc(v)}</option>`).join('');
+const bandOrder=b=>parseFloat(b)*(/GHz/.test(b)?1000:1);
+opt($('fc'),[...new Set(D.map(r=>r.country))],'All countries');
+opt($('fb'),[...new Set(D.map(r=>r.band))].sort((a,b)=>bandOrder(a)-bandOrder(b)),'All bands');
+opt($('fe'),[2025,2030,2033,2035,2038,2040,2041],'Any year');
+let sortK='country',dir=1,open=null,shown=[];
+function rows(){
+ const c=$('fc').value,b=$('fb').value,o=$('fo').value.trim().toLowerCase(),e=+$('fe').value||0;
+ return D.filter(r=>(!c||r.country===c)&&(!b||r.band===b)&&(!o||(r.operator+' '+r.group).toLowerCase().includes(o))&&(!e||yr(r.expiry)<=e))
+  .sort((x,y)=>{let a=x[sortK],z=y[sortK];if(sortK==='band'){a=bandOrder(a);z=bandOrder(z)}a=a??-1;z=z??-1;return (a>z?1:a<z?-1:0)*dir||x.year-y.year});
+}
+function draw(){
+ shown=rows();
+ $('count').textContent=`${shown.length} of ${D.length} licences`;
+ $('tb').innerHTML=shown.map((r,i)=>{
+  const main=`<tr data-i="${i}" class="${open===i?'open':''}" style="cursor:pointer"><td>${esc(sn(r.country))}</td><td>${esc(r.operator)}</td><td>${esc(r.band)} <span class="warn">${esc(r.duplex)} ${esc(r.mhz_desc)}</span></td><td class="n">${esc(r.mhz)}</td><td class="n">${esc(r.year)}</td><td class="n">${esc(r.expiry)}${r.expiry_check.startsWith('From')?'<span class="warn">verify</span>':''}</td><td class="n">${r.price!=null?(r.cur==='EUR'?'€'+fm(r.price):(r.cur==='GBP'?'£':r.cur+' ')+fm(r.price)+'<span class="warn">€'+fm(r.price_eur)+'</span>' ):'<span class="pk">Pkg</span>'}</td><td class="n">${fp(r.eur_mhz_pop)}${r.level==='Package'?'<span class="pk">Pkg</span>':''}</td><td><a href="${esc(r.src_url)}" target="_blank" rel="noopener">${esc(r.src_name.split(',')[0])}</a></td></tr>`;
+  if(open!==i)return main;
+  const pkg=r.pkg?`<p>Package: ${r.cur==='GBP'?'£':r.cur==='EUR'?'€':r.cur+' '}${fm(r.pkg_price)}m for all bands this operator won in the award.</p>`:'';
+  return main+`<tr class="det"><td colspan="9"><p><b>${esc(r.award)}</b>, ${esc(r.date)}. Group today: ${esc(r.group)}.</p>${r.freq?`<p>Frequencies: ${esc(r.freq)} MHz</p>`:''}${pkg}<p>Expiry: ${esc(r.expiry_note)} (${esc(r.expiry_check)})</p>${r.notes?`<p>${esc(r.notes)}</p>`:''}<p>Source: <a href="${esc(r.src_url)}" target="_blank" rel="noopener">${esc(r.src_name)}</a>${r.src_url2?` · <a href="${esc(r.src_url2)}" target="_blank" rel="noopener">second source</a>`:''}</p></td></tr>`;
+ }).join('');
+}
+$('tb').addEventListener('click',e=>{if(e.target.closest('a'))return;const tr=e.target.closest('tr[data-i]');if(!tr)return;const i=+tr.dataset.i;open=open===i?null:i;draw()});
+['fc','fb','fe'].forEach(id=>$(id).addEventListener('change',()=>{open=null;draw()}));
+$('fo').addEventListener('input',()=>{open=null;draw()});
+$('reset').addEventListener('click',()=>{['fc','fb','fe','fo'].forEach(id=>$(id).value='');open=null;draw()});
+document.querySelectorAll('th[data-k]').forEach(th=>th.addEventListener('click',()=>{const k=th.dataset.k;dir=sortK===k?-dir:1;sortK=k;open=null;draw()}));
+const cols=['country','operator','group','band','freq','duplex','mhz_desc','mhz','award','year','date','expiry','expiry_check','cur','price','level','pkg_price','price_eur','eur_mhz_pop','src_name','src_url','notes'];
+const csv=()=>[cols.join(',')].concat(shown.map(r=>cols.map(k=>{const v=r[k]??'';return /[",\n]/.test(v)?'"'+String(v).replace(/"/g,'""')+'"':v}).join(','))).join('\n');
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(csv());$('copy').textContent='Copied'}catch{$('copy').textContent='Copy blocked'}setTimeout(()=>$('copy').textContent='Copy as CSV',1800)});
+addEventListener('claude:export',e=>e.detail.setRows('#list',rows().map(r=>({Country:r.country,Operator:r.operator,Band:r.band,MHz:r.mhz,Awarded:r.date,Expiry:r.expiry,'Price (local)':r.price??'package '+r.pkg_price,Currency:r.cur,'EUR per MHz per pop':r.eur_mhz_pop,Source:r.src_url}))));
+draw();
+}
+</script>
+</body>
+</html>
