@@ -20,7 +20,7 @@ html = open(os.path.join(ROOT, "templates", "page.html"), encoding="utf-8").read
 signup = ""
 if SIGNUP_EMBED_URL:
     signup = (f'<section class="band alert" id="alerts"><div class="wrap"><div><h2>Get spectrum alerts by email</h2>'
-              '<p>A short email when an auction is announced, results come out or a licence renewal is decided. Free, about once a month.</p></div>'
+              '<p>A short email when an auction is announced, results come out or a renewal is decided. Free, about once a month.</p></div>'
               f'<iframe src="{H.escape(SIGNUP_EMBED_URL)}" title="Subscribe to spectrum alerts" loading="lazy"></iframe></div></section>')
 html = html.replace("__SIGNUP__", signup)
 html = html.replace("__DATA__", j(rows)).replace("__CAL__", j(sorted(CAL, key=lambda c: c["sort"]))).replace("__UPDATED_LONG__", f"{d.day} {d:%B %Y}").replace("__YEAR__", str(d.year))
